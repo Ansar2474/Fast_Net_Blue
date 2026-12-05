@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#0a35c4">
+<script>try{var t=JSON.parse(localStorage.getItem("fn_theme"));if(t)document.documentElement.dataset.theme=t}catch(e){}try{if((screen.width<=700&&innerWidth>=960&&innerWidth<=1200)||window.name==="fn-dm")document.documentElement.classList.add("dm")}catch(e){}</script>
+<title>Notification panel | FASTNET</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Manrope:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
+<style>
+body{padding:0}.adm{max-width:720px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px 70px}
+.adm h1{font-size:1.8rem;margin:16px 0 6px}.adm h2{font-size:1.15rem;margin:0 0 12px}.adm h2::after{display:none}.adm .sub{color:var(--mut);margin:0 0 20px}
+.c2{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:18px;margin-bottom:16px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.adm textarea{font:inherit;font-weight:400;padding:14px 16px;border-radius:14px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);min-height:110px;resize:vertical;width:100%}
+.adm .f input,.adm .f select{background:var(--bg)}
+.tg{display:flex;gap:10px;flex-wrap:wrap}.tg label{cursor:pointer}.tg input{position:absolute;opacity:0}.tg span{display:inline-block;padding:10px 16px;border-radius:99px;border:2px solid var(--bd);font-weight:800;font-size:.9rem}
+.tg input:checked+span{color:#fff}.tg .a input:checked+span{background:#e11d2e;border-color:#e11d2e}.tg .m input:checked+span{background:#b87d00;border-color:#b87d00}.tg .i input:checked+span{background:#1f63ff;border-color:#1f63ff}
+.tg input:focus-visible+span{outline:2px solid var(--cyan);outline-offset:2px}
+.sw{display:flex;gap:12px;align-items:center;font-weight:800}.sw input{width:22px;height:22px;accent-color:var(--blue)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}.st{margin:14px 0 0;padding:12px 14px;border-radius:14px;font-weight:700;display:none}.st.ok{display:block;background:rgba(53,224,122,.16);color:var(--fg)}.st.bad{display:block;background:rgba(225,29,46,.16)}.st.info{display:block;background:var(--card);border:1px solid var(--bd)}
+details{padding:10px 0}details ol{margin:10px 0 0;padding-left:20px;color:var(--mut)}details li{margin-bottom:6px}.hint{color:var(--mut);font-size:.88rem;margin:6px 0 0}
+@media(max-width:560px){.g2{grid-template-columns:1fr}}
+</style></head>
+<body><div class="adm">
+<a class="btn g" href="index.html">&larr; Back to website</a>
+<h1>Notification panel</h1>
+<p class="sub">Write a message that pops up first when someone opens your website. Use it for network problems, maintenance or good news. Turn it off when you do not need it.</p>
+
+<div class="c2"><h2>1. Connect your GitHub (one time)</h2>
+<details><summary>How to get a token (2 minutes)</summary><ol>
+<li>On github.com click your profile photo, then Settings, then Developer settings.</li>
+<li>Open Personal access tokens, then Fine-grained tokens, then Generate new token.</li>
+<li>Name it FASTNET notice. Set an expiry date. Under Repository access choose Only select repositories and pick your website repository.</li>
+<li>Under Permissions open Repository permissions and set Contents to Read and write.</li>
+<li>Click Generate token, copy it and paste it below.</li></ol></details>
+<form id="cf" class="g2" onsubmit="return false">
+<label class="f">GitHub username<input id="ow" autocomplete="off" placeholder="your-username"></label>
+<label class="f">Repository name<input id="rp" autocomplete="off" placeholder="your-repository"></label>
+<label class="f">Branch<input id="br" autocomplete="off" value="main"></label>
+<label class="f">Token<input id="tk" type="password" autocomplete="off" placeholder="github_pat_..."></label>
+</form>
+<label class="sw" style="margin-top:12px"><input type="checkbox" id="sv" checked> Remember on this device</label>
+<p class="hint">The token stays in this browser and is only sent to GitHub. Do not share it. <a href="#" id="fg" style="text-decoration:underline">Forget token on this device</a></p></div>
+
+<div class="c2"><h2>2. Write your notification</h2>
+<label class="sw"><input type="checkbox" id="ac" checked> Show this notification on the website</label>
+<p class="hint" style="margin:14px 0 8px;font-weight:800;color:var(--fg)">Type</p>
+<div class="tg"><label class="a"><input type="radio" name="ty" value="alert"><span>Problem (red)</span></label><label class="m"><input type="radio" name="ty" value="maintenance"><span>Maintenance (yellow)</span></label><label class="i"><input type="radio" name="ty" value="info" checked><span>Information (blue)</span></label></div>
+<form class="f" style="margin-top:14px;gap:14px" onsubmit="return false">
+<label class="f">Title<input id="ti" maxlength="80" placeholder="Example: Internet slow in Gole Chowk area"></label>
+<label class="f">Message<textarea id="ms" maxlength="400" placeholder="Example: A cable fault is being repaired. We expect service to return by 6 PM. Sorry for the trouble."></textarea></label>
+<div class="g2"><label class="f">Button text (optional)<input id="bt" maxlength="30" placeholder="Call support"></label>
+<label class="f">Button link (optional)<input id="bu" placeholder="tel:+923000341039"></label></div>
+<label class="f">Hide automatically after (optional)<input id="ex" type="datetime-local"></label></form></div>
+
+<div class="bar"><button class="btn p" id="pu" type="button">Publish notification</button><button class="btn g" id="pv" type="button">Preview</button><button class="btn g" id="of" type="button">Turn notification off</button><button class="btn g" id="cj" type="button">Copy JSON</button></div>
+<p id="st" class="st" role="status" aria-live="polite"></p>
+<p class="hint">After publishing, GitHub Pages needs about 1 to 2 minutes to update the website. Visitors see the pop-up once per visit.</p>
+</div>
+<script src="notice.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),L=k=>{try{return localStorage.getItem(k)||""}catch(e){return""}},S=(k,v)=>{try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch(e){}};
+let ow=L("fn_ow"),rp=L("fn_rp");const m=location.hostname.match(/^(.+)\.github\.io$/);
+if(m&&!ow){ow=m[1];const seg=location.pathname.split("/")[1];rp=seg&&!seg.includes(".")?seg:m[1]+".github.io"}
+$("#ow").value=ow;$("#rp").value=rp;$("#br").value=L("fn_br")||"main";$("#tk").value=L("fn_tk");
+const say=(t,c)=>{const s=$("#st");s.textContent=t;s.className="st "+(c||"info")};
+const val=a=>({active:a,id:String(Date.now()),type:document.querySelector("input[name=ty]:checked").value,title:$("#ti").value.trim(),message:$("#ms").value.trim(),buttonText:$("#bt").value.trim(),buttonUrl:$("#bu").value.trim(),expires:$("#ex").value,updated:new Date().toISOString()});
+fetch("notice.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(n=>{if(!n)return;$("#ac").checked=!!n.active;if(n.type)document.querySelector("input[name=ty][value="+n.type+"]").checked=true;$("#ti").value=n.title||"";$("#ms").value=n.message||"";$("#bt").value=n.buttonText||"";$("#bu").value=n.buttonUrl||"";$("#ex").value=n.expires||""}).catch(()=>{});
+async function publish(n){
+const o=$("#ow").value.trim(),r=$("#rp").value.trim(),b=$("#br").value.trim()||"main",t=$("#tk").value.trim();
+if(!o||!r||!t){say("Fill in your GitHub username, repository name and token first.","bad");return}
+if(n.active&&!(n.title||n.message)){say("Write a title or a message first.","bad");return}
+if($("#sv").checked){S("fn_ow",o);S("fn_rp",r);S("fn_br",b);S("fn_tk",t)}
+const url="https://api.github.com/repos/"+o+"/"+r+"/contents/notice.json",H={Authorization:"Bearer "+t,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"};
+say("Publishing...");
+try{let sha;const g=await fetch(url+"?ref="+encodeURIComponent(b),{headers:H});
+if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw new Error(g.status===401?"The token is not valid or has expired.":"GitHub replied "+g.status+". Check the username, repository name and token access.");
+const body={message:n.active?"Publish notification":"Turn notification off",content:btoa(unescape(encodeURIComponent(JSON.stringify(n,null,2)))),branch:b};if(sha)body.sha=sha;
+const p=await fetch(url,{method:"PUT",headers:Object.assign({"Content-Type":"application/json"},H),body:JSON.stringify(body)});
+if(!p.ok)throw new Error(p.status===403||p.status===404?"The token cannot write to this repository. Give it Contents: Read and write.":"GitHub replied "+p.status+".");
+say(n.active?"Published. It will be live on your website in about 1 to 2 minutes.":"Notification turned off. The website will update in about 1 to 2 minutes.","ok")}
+catch(e){say(e.message||"Could not reach GitHub. Check your internet connection.","bad")}}
+$("#pu").onclick=()=>publish(val($("#ac").checked));
+$("#of").onclick=()=>{$("#ac").checked=false;publish(val(false))};
+$("#pv").onclick=()=>{const n=val(true);if(!(n.title||n.message)){say("Write a title or a message first.","bad");return}window.FN_showNotice(n)};
+$("#cj").onclick=async()=>{const j=JSON.stringify(val($("#ac").checked),null,2);try{await navigator.clipboard.writeText(j);say("Copied. You can paste this into notice.json in your repository.","ok")}catch(e){say(j,"info")}};
+$("#fg").onclick=e=>{e.preventDefault();["fn_ow","fn_rp","fn_br","fn_tk"].forEach(k=>S(k,""));$("#tk").value="";say("Token removed from this device.","ok")};
+})();
+</script></body></html>
