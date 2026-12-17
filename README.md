@@ -23,3 +23,6 @@ Open `/responsive-preview.html` on your site to see all pages on phone, tablet, 
 4. Google Business Profile: create it with the same name, address and phone numbers as the site, add the website link and ask happy customers for reviews.
 5. Google Search Console: add the site, submit `sitemap.xml`, and request indexing for the home page.
 6. Prices: if packages change, update `index.html`, `pricing.html`, `app.js`, `llms.txt` and the structured data, then change the date in the footer.
+
+## Hosting note: `_headers` and `.htaccess`
+GitHub Pages ignores both files. They only work on other hosts: `_headers` on Cloudflare Pages or Netlify, `.htaccess` on Apache (cPanel) hosting. On GitHub Pages the site works normally without them; they just add extra security headers and caching if you move to one of those hosts later.
